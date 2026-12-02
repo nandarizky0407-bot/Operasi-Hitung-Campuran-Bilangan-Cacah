@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Matematika</title>
+<style>
+:root{
+  --biru:#4f46e5; --biru2:#7c3aed; --cyan:#0ea5e9;
+  --bg:#eef2ff; --hijau:#16a34a; --hijau-bg:#dcfce7;
+  --merah:#dc2626; --merah-bg:#fee2e2; --kuning:#f59e0b;
+  --teks:#1e293b; --abu:#64748b; --garis:#e2e8f0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  background:linear-gradient(160deg,#eef2ff 0%,#e0f2fe 60%,#faf5ff 100%);
+  min-height:100vh;color:var(--teks);
+}
+.page{display:none;max-width:920px;margin:0 auto;padding:28px 16px 70px}
+.page.active{display:block}
+h1,h2,h3{line-height:1.3}
+
+/* ===== tombol ===== */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;
+  font-weight:600;font-size:15px;border-radius:12px;padding:12px 22px;
+  background:#fff;color:var(--biru);box-shadow:0 2px 6px rgba(79,70,229,.15);
+  transition:transform .08s, box-shadow .15s;
+}
+.btn:hover{box-shadow:0 4px 14px rgba(79,70,229,.25)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--biru),var(--biru2));color:#fff}
+.btn.danger{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff}
+.btn.ghost{background:#f1f5f9;color:var(--abu);box-shadow:none}
+.btn.small{padding:8px 14px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+/* ===== cover ===== */
+#page-cover{display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px 16px}
+#page-cover.active{display:flex}
+.cover-card{
+  background:#fff;border-radius:26px;box-shadow:0 20px 60px rgba(79,70,229,.22);
+  max-width:520px;width:100%;padding:42px 36px;text-align:center;
+  border-top:8px solid var(--biru);
+}
+.cover-emoji{font-size:56px}
+.cover-card h1{font-size:26px;margin:10px 0 6px;color:var(--biru)}
+.cover-card .sub{color:var(--abu);font-size:15px;margin-bottom:6px}
+.cover-card .info{font-size:13px;color:var(--abu);background:#f1f5f9;border-radius:10px;padding:8px;margin:14px 0 20px}
+.cover-card label{display:block;text-align:left;font-weight:600;font-size:14px;margin-bottom:6px}
+.cover-card input{
+  width:100%;padding:13px 16px;font-size:16px;border:2px solid var(--garis);
+  border-radius:12px;outline:none;transition:border .15s;
+}
+.cover-card input:focus{border-color:var(--biru)}
+.cover-card .btn{width:100%;justify-content:center;margin-top:18px;font-size:16px;padding:14px}
+
+/* ===== kartu umum ===== */
+.card{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(30,41,59,.08);padding:24px}
+.head-title{color:var(--biru);margin-bottom:4px}
+.hint{color:var(--abu);font-size:14px;margin-bottom:18px}
+
+/* ===== settings ===== */
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.preset-row .btn.small{background:#eef2ff;color:var(--biru);box-shadow:none}
+.set-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;border:1.5px solid var(--garis);border-radius:12px;margin-bottom:10px;background:#f8fafc;
+}
+.set-row .nm{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.set-row .nm small{display:block;font-weight:400;color:var(--abu);font-size:12px}
+.set-row input{
+  width:110px;padding:9px 10px;font-size:15px;text-align:center;
+  border:2px solid var(--garis);border-radius:10px;outline:none;
+}
+.set-row input:focus{border-color:var(--biru)}
+.settings-actions{display:flex;gap:10px;margin-top:18px}
+.settings-actions .btn{flex:1;justify-content:center}
+
+/* ===== menu ===== */
+#halo{color:var(--biru)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:18px 0}
+.sec-card{
+  background:#fff;border-radius:16px;padding:16px;cursor:pointer;text-align:left;
+  border:2px solid transparent;box-shadow:0 4px 14px rgba(30,41,59,.07);
+  transition:border .12s, transform .12s;position:relative;
+}
+.sec-card:hover{border-color:var(--biru);transform:translateY(-2px)}
+.sec-card .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sec-card .ico{font-size:26px}
+.sec-card .nm{font-weight:700;font-size:15px;color:var(--teks)}
+.sec-card .meta{font-size:13px;color:var(--abu);display:flex;gap:12px;margin-bottom:10px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.chip.blink{background:#f1f5f9;color:var(--abu)}
+.chip.progres{background:#fef9c3;color:#a16207}
+.chip.selesai{background:var(--hijau-bg);color:var(--hijau)}
+.menu-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.menu-actions .btn{flex:1;justify-content:center;min-width:220px}
+
+/* ===== practice ===== */
+.pr-topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pr-topbar .title{font-weight:800;color:var(--biru);font-size:16px;flex:1;min-width:150px}
+.pr-topbar .prog{font-size:13px;color:var(--abu);font-weight:600}
+#timer{
+  font-variant-numeric:tabular-nums;font-weight:800;font-size:16px;color:var(--biru);
+  background:#fff;border:2px solid var(--biru);border-radius:999px;padding:7px 16px;min-width:92px;text-align:center;
+}
+#timer.low{color:var(--merah);border-color:var(--merah);background:var(--merah-bg);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.qcard{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(30,41,59,.08);padding:24px;margin-bottom:14px}
+.qhead{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.badge-no{background:linear-gradient(135deg,var(--biru),var(--biru2));color:#fff;font-weight:800;border-radius:10px;padding:6px 12px;font-size:14px}
+.badge-type{background:#eef2ff;color:var(--biru);font-weight:700;font-size:12px;border-radius:999px;padding:5px 12px}
+.badge-status{margin-left:auto;font-weight:700;font-size:12px;border-radius:999px;padding:5px 12px}
+.badge-status.benar{background:var(--hijau-bg);color:var(--hijau)}
+.badge-status.salah{background:var(--merah-bg);color:var(--merah)}
+.badge-status.timeout{background:#fef9c3;color:#a16207}
+#q-text{white-space:pre-line;font-size:16px;line-height:1.65;margin-bottom:14px}
+.qimg{text-align:center;margin:6px 0 14px}
+.qimg svg{max-width:320px;width:100%;height:auto;background:#fff}
+.opt{
+  display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid var(--garis);
+  border-radius:12px;padding:12px 16px;font-size:15px;margin-bottom:10px;cursor:pointer;
+  transition:border .12s, background .12s;color:var(--teks);
+}
+.opt:hover{border-color:var(--biru)}
+.opt.selected{border-color:var(--biru);background:#eef2ff;font-weight:600}
+.opt.benar{border-color:var(--hijau);background:var(--hijau-bg);font-weight:700}
+.opt.salah{border-color:var(--merah);background:var(--merah-bg)}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+#isian-wrap input{
+  width:100%;max-width:320px;padding:13px 16px;font-size:17px;font-weight:600;
+  border:2px solid var(--biru);border-radius:12px;outline:none;display:block;
+}
+#isian-wrap input:disabled{background:#f1f5f9;color:var(--abu)}
+#feedback{display:none;border-radius:14px;padding:16px 18px;margin-top:16px}
+#feedback.show{display:block}
+#feedback.benar{background:var(--hijau-bg);border:2px solid var(--hijau)}
+#feedback.salah{background:var(--merah-bg);border:2px solid var(--merah)}
+#feedback.timeout{background:#fef9c3;border:2px solid var(--kuning)}
+.verdict{font-weight:800;font-size:16px;margin-bottom:6px}
+#feedback.benar .verdict{color:var(--hijau)}
+#feedback.salah .verdict{color:var(--merah)}
+#feedback.timeout .verdict{color:#a16207}
+.kunci{font-size:14px;margin-bottom:10px}
+.bahas-box{background:#fff;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.65;white-space:pre-line}
+.bahas-box b{color:var(--biru)}
+.pr-nav{display:flex;gap:10px;flex-wrap:wrap}
+.pr-nav .btn{flex:1;justify-content:center;min-width:140px}
+.pr-nav .btn.cek{min-width:200px}
+
+/* ===== results ===== */
+.res-wrap{overflow-x:auto}
+table.res{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.res th,table.res td{padding:10px 12px;border-bottom:1.5px solid var(--garis);text-align:center}
+table.res th{background:#eef2ff;color:var(--biru);font-size:13px}
+table.res td:first-child,table.res th:first-child{text-align:left}
+table.res tr.total td{font-weight:800;background:#f8fafc}
+.pill-b{background:var(--hijau-bg);color:var(--hijau);border-radius:999px;padding:3px 10px;font-weight:700}
+.pill-s{background:var(--merah-bg);color:var(--merah);border-radius:999px;padding:3px 10px;font-weight:700}
+.pill-t{background:#f1f5f9;color:var(--abu);border-radius:999px;padding:3px 10px;font-weight:700}
+.res-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.res-actions .btn{flex:1;justify-content:center;min-width:200px}
+.res-emoji{font-size:40px;text-align:center;margin-bottom:4px}
+
+/* ===== toast ===== */
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+  background:#1e293b;color:#fff;padding:11px 20px;border-radius:12px;font-size:14px;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:99;max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:560px){
+  .qcard{padding:18px 16px}
+  #q-text{font-size:15px}
+  .opt{padding:11px 13px;font-size:14px}
+  .cover-card{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div id="page-cover" class="page active">
+  <div class="cover-card">
+    <div class="cover-emoji">🏅</div>
+    <h1 id="cover-title">Latihan Matematika</h1>
+    <p class="sub" id="cover-sub">Media latihan interaktif</p>
+    <div class="info" id="cover-info"></div>
+    <label for="nama">👤 Nama Siswa</label>
+    <input id="nama" type="text" placeholder="Tulis namamu di sini..." autocomplete="off">
+    <button class="btn primary" id="btn-mulai">Mulai Latihan ➜</button>
+  </div>
+</div>
+
+<!-- ============ PENGATURAN TUTOR ============ -->
+<div id="page-settings" class="page">
+  <div class="card">
+    <h2 class="head-title">⚙️ Pengaturan Tutor</h2>
+    <p class="hint">Atur <b>waktu hitung mundur per soal</b> (detik) untuk setiap bagian. Waktu berhenti otomatis ketika siswa menekan tombol <b>Cek Jawaban</b>. Jika waktu habis, soal terkunci dan masuk hitungan "tidak dijawab".</p>
+    <div class="preset-row" id="preset-row"></div>
+    <div id="set-rows"></div>
+    <div class="settings-actions">
+      <button class="btn ghost" id="btn-set-kembali">◀ Kembali</button>
+      <button class="btn primary" id="btn-simpan">Simpan &amp; Lanjut ➜</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MENU BAGIAN ============ -->
+<div id="page-menu" class="page">
+  <div class="card">
+    <h2 id="halo">Halo! 👋</h2>
+    <p class="hint">Pilih bagian latihan di bawah. Kamu bisa berpindah bagian kapan saja — jawaban yang sudah diperiksa tersimpan.</p>
+    <div class="menu-grid" id="menu-grid"></div>
+    <div class="menu-actions">
+      <button class="btn ghost" id="btn-ubah-waktu">⚙️ Ubah Waktu per Soal</button>
+      <button class="btn danger" id="btn-akhiri">🏁 Akhiri Latihan &amp; Lihat Hasil</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LATIHAN ============ -->
+<div id="page-practice" class="page">
+  <div class="pr-topbar">
+    <button class="btn small ghost" id="btn-menu">◀ Menu</button>
+    <span class="title" id="pr-title"></span>
+    <span class="prog" id="pr-progress"></span>
+    <span id="timer">--:--</span>
+    <button class="btn small danger" id="btn-akhiri2">🏁 Akhiri</button>
+  </div>
+  <div class="qcard">
+    <div class="qhead">
+      <span class="badge-no" id="q-no">Soal 1</span>
+      <span class="badge-type" id="q-type"></span>
+      <span class="badge-status" id="q-status" style="display:none"></span>
+    </div>
+    <div id="q-text"></div>
+    <div class="qimg" id="q-img" style="display:none"></div>
+    <div id="q-opts"></div>
+    <div id="isian-wrap" style="display:none">
+      <label style="font-size:13px;color:var(--abu);font-weight:600;display:block;margin-bottom:6px">✏️ Tulis jawabanmu:</label>
+      <input id="q-input" type="text" placeholder="contoh: 125" autocomplete="off">
+    </div>
+    <div id="feedback">
+      <div class="verdict" id="verdict"></div>
+      <div class="kunci" id="kunci"></div>
+      <div class="bahas-box" id="bahas"></div>
+    </div>
+  </div>
+  <div class="pr-nav">
+    <button class="btn ghost" id="btn-prev">◀ Sebelumnya</button>
+    <button class="btn primary cek" id="btn-cek">✔ Cek Jawaban</button>
+    <button class="btn" id="btn-next">Berikutnya ▶</button>
+  </div>
+</div>
+
+<!-- ============ HASIL ============ -->
+<div id="page-results" class="page">
+  <div class="card">
+    <div class="res-emoji">📊</div>
+    <h2 class="head-title" style="text-align:center">Hasil Latihan</h2>
+    <p class="hint" style="text-align:center" id="res-name"></p>
+    <div class="res-wrap">
+      <table class="res">
+        <thead>
+          <tr>
+            <th>Bagian</th><th>✔ Benar</th><th>✘ Salah</th><th>— Tidak Dijawab</th>
+            <th>Total Waktu</th><th>Rata-rata / Soal</th><th>Skor</th>
+          </tr>
+        </thead>
+        <tbody id="res-body"></tbody>
+      </table>
+    </div>
+    <div class="res-actions">
+      <button class="btn ghost" id="btn-home">🏠 Kembali ke Menu</button>
+      <button class="btn primary" id="btn-ulang">🔁 Ulangi Latihan</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const SOAL = {
+  meta: { title: "Latihan Matematika Kelas 3 SD — Paket 4", subtitle: "Operasi Hitung Campuran — 50 Soal Pilihan Ganda" },
+  sections: [
+    {
+      name: "Operasi hitung campuran",
+      icon: "🧮",
+      questions: [
+        { n: 1, type: "mc", text: "Hasil dari 15 + 4 × 3 adalah ....", img: null, options: ["A. 27", "B. 37", "C. 57", "D. 19"], answer: "A", bahas: "Kerjakan perkalian dahulu: 15 + (4 × 3) = 15 + 12 = 27. Jadi, hasil dari 15 + 4 × 3 adalah 27 (A)." },
+        { n: 2, type: "mc", text: "Hasil dari 40 − 18 ÷ 3 adalah ....", img: null, options: ["A. 7", "B. 34", "C. 24", "D. 36"], answer: "B", bahas: "Kerjakan pembagian dahulu: 40 − (18 ÷ 3) = 40 − 6 = 34. Jadi, hasil dari 40 − 18 ÷ 3 adalah 34 (B)." },
+        { n: 3, type: "mc", text: "Hasil dari (12 + 8) × 4 adalah ....", img: null, options: ["A. 44", "B. 60", "C. 80", "D. 24"], answer: "C", bahas: "Kerjakan operasi di dalam tanda kurung dahulu: (12 + 8) × 4 = 20 × 4 = 80. Jadi, hasil dari (12 + 8) × 4 adalah 80 (C)." },
+        { n: 4, type: "mc", text: "Hasil dari 6 × 7 − 15 adalah ....", img: null, options: ["A. 27", "B. 37", "C. 42", "D. 17"], answer: "A", bahas: "Kerjakan perkalian dahulu: (6 × 7) − 15 = 42 − 15 = 27. Jadi, hasil dari 6 × 7 − 15 adalah 27 (A)." },
+        { n: 5, type: "mc", text: "Hasil dari 54 ÷ 6 + 19 adalah ....", img: null, options: ["A. 26", "B. 27", "C. 28", "D. 29"], answer: "C", bahas: "Kerjakan pembagian dahulu: (54 ÷ 6) + 19 = 9 + 19 = 28. Jadi, hasil dari 54 ÷ 6 + 19 adalah 28 (C)." },
+        { n: 6, type: "mc", text: "Hasil dari 35 + 25 − 18 adalah ....", img: null, options: ["A. 32", "B. 42", "C. 52", "D. 48"], answer: "B", bahas: "Penjumlahan dan pengurangan setara, kerjakan dari kiri: (35 + 25) − 18 = 60 − 18 = 42. Jadi, hasil dari 35 + 25 − 18 adalah 42 (B)." },
+        { n: 7, type: "mc", text: "Hasil dari 72 − 28 + 14 adalah ....", img: null, options: ["A. 30", "B. 48", "C. 58", "D. 68"], answer: "C", bahas: "Kerjakan dari kiri ke kanan: (72 − 28) + 14 = 44 + 14 = 58. Jadi, hasil dari 72 − 28 + 14 adalah 58 (C)." },
+        { n: 8, type: "mc", text: "Hasil dari 8 × (15 − 9) adalah ....", img: null, options: ["A. 48", "B. 111", "C. 56", "D. 42"], answer: "A", bahas: "Kerjakan di dalam tanda kurung dahulu: 8 × (15 − 9) = 8 × 6 = 48. Jadi, hasil dari 8 × (15 − 9) adalah 48 (A)." },
+        { n: 9, type: "mc", text: "Hasil dari 64 ÷ (4 + 4) adalah ....", img: null, options: ["A. 20", "B. 16", "C. 8", "D. 12"], answer: "C", bahas: "Kerjakan di dalam tanda kurung dahulu: 64 ÷ (4 + 4) = 64 ÷ 8 = 8. Jadi, hasil dari 64 ÷ (4 + 4) adalah 8 (C)." },
+        { n: 10, type: "mc", text: "Hasil dari 24 ÷ 4 × 5 adalah ....", img: null, options: ["A. 30", "B. 25", "C. 35", "D. 20"], answer: "A", bahas: "Pembagian dan perkalian setara, kerjakan dari kiri: (24 ÷ 4) × 5 = 6 × 5 = 30. Jadi, hasil dari 24 ÷ 4 × 5 adalah 30 (A)." },
+        { n: 11, type: "mc", text: "Hasil dari 9 × 6 ÷ 3 adalah ....", img: null, options: ["A. 16", "B. 18", "C. 21", "D. 27"], answer: "B", bahas: "Kerjakan dari kiri ke kanan: (9 × 6) ÷ 3 = 54 ÷ 3 = 18. Jadi, hasil dari 9 × 6 ÷ 3 adalah 18 (B)." },
+        { n: 12, type: "mc", text: "Hasil dari 50 − 7 × 5 adalah ....", img: null, options: ["A. 15", "B. 25", "C. 35", "D. 45"], answer: "A", bahas: "Kerjakan perkalian dahulu: 50 − (7 × 5) = 50 − 35 = 15. Jadi, hasil dari 50 − 7 × 5 adalah 15 (A)." },
+        { n: 13, type: "mc", text: "Hasil dari 18 + 36 ÷ 6 adalah ....", img: null, options: ["A. 9", "B. 22", "C. 24", "D. 26"], answer: "C", bahas: "Kerjakan pembagian dahulu: 18 + (36 ÷ 6) = 18 + 6 = 24. Jadi, hasil dari 18 + 36 ÷ 6 adalah 24 (C)." },
+        { n: 14, type: "mc", text: "Hasil dari (45 − 15) ÷ 5 adalah ....", img: null, options: ["A. 42", "B. 6", "C. 8", "D. 9"], answer: "B", bahas: "Kerjakan di dalam tanda kurung dahulu: (45 − 15) ÷ 5 = 30 ÷ 5 = 6. Jadi, hasil dari (45 − 15) ÷ 5 adalah 6 (B)." },
+        { n: 15, type: "mc", text: "Hasil dari 7 × 8 + 14 adalah ....", img: null, options: ["A. 60", "B. 70", "C. 80", "D. 68"], answer: "B", bahas: "Kerjakan perkalian dahulu: (7 × 8) + 14 = 56 + 14 = 70. Jadi, hasil dari 7 × 8 + 14 adalah 70 (B)." },
+        { n: 16, type: "mc", text: "Hasil dari 81 ÷ 9 + 27 adalah ....", img: null, options: ["A. 34", "B. 35", "C. 36", "D. 37"], answer: "C", bahas: "Kerjakan pembagian dahulu: (81 ÷ 9) + 27 = 9 + 27 = 36. Jadi, hasil dari 81 ÷ 9 + 27 adalah 36 (C)." },
+        { n: 17, type: "mc", text: "Hasil dari 48 + 32 − 25 adalah ....", img: null, options: ["A. 45", "B. 55", "C. 65", "D. 50"], answer: "B", bahas: "Kerjakan dari kiri ke kanan: (48 + 32) − 25 = 80 − 25 = 55. Jadi, hasil dari 48 + 32 − 25 adalah 55 (B)." },
+        { n: 18, type: "mc", text: "Hasil dari 90 − 45 − 18 adalah ....", img: null, options: ["A. 27", "B. 37", "C. 47", "D. 33"], answer: "A", bahas: "Kerjakan dari kiri ke kanan: (90 − 45) − 18 = 45 − 18 = 27. Jadi, hasil dari 90 − 45 − 18 adalah 27 (A)." },
+        { n: 19, type: "mc", text: "Hasil dari 5 × (6 + 7) adalah ....", img: null, options: ["A. 37", "B. 65", "C. 55", "D. 75"], answer: "B", bahas: "Kerjakan di dalam tanda kurung dahulu: 5 × (6 + 7) = 5 × 13 = 65. Jadi, hasil dari 5 × (6 + 7) adalah 65 (B)." },
+        { n: 20, type: "mc", text: "Hasil dari 42 ÷ 7 + 8 × 3 adalah ....", img: null, options: ["A. 42", "B. 30", "C. 28", "D. 32"], answer: "B", bahas: "Kerjakan pembagian dan perkalian dahulu: (42 ÷ 7) + (8 × 3) = 6 + 24 = 30. Jadi, hasil dari 42 ÷ 7 + 8 × 3 adalah 30 (B)." },
+        { n: 21, type: "mc", text: "Hasil dari 9 × 5 − 24 ÷ 4 adalah ....", img: null, options: ["A. 39", "B. 38", "C. 41", "D. 36"], answer: "A", bahas: "Kerjakan perkalian dan pembagian dahulu: (9 × 5) − (24 ÷ 4) = 45 − 6 = 39. Jadi, hasil dari 9 × 5 − 24 ÷ 4 adalah 39 (A)." },
+        { n: 22, type: "mc", text: "Hasil dari 63 ÷ (14 − 5) adalah ....", img: null, options: ["A. 6", "B. 7", "C. 8", "D. 9"], answer: "B", bahas: "Kerjakan di dalam tanda kurung dahulu: 63 ÷ (14 − 5) = 63 ÷ 9 = 7. Jadi, hasil dari 63 ÷ (14 − 5) adalah 7 (B)." },
+        { n: 23, type: "mc", text: "Hasil dari 28 + 6 × 6 − 14 adalah ....", img: null, options: ["A. 40", "B. 50", "C. 60", "D. 48"], answer: "B", bahas: "Kerjakan perkalian dahulu: 28 + (6 × 6) − 14 = 28 + 36 − 14 = 64 − 14 = 50. Jadi, hasil dari 28 + 6 × 6 − 14 adalah 50 (B)." },
+        { n: 24, type: "mc", text: "Hasil dari 75 − 35 ÷ 7 + 12 adalah ....", img: null, options: ["A. 82", "B. 72", "C. 58", "D. 62"], answer: "A", bahas: "Kerjakan pembagian dahulu: 75 − (35 ÷ 7) + 12 = 75 − 5 + 12 = 70 + 12 = 82. Jadi, hasil dari 75 − 35 ÷ 7 + 12 adalah 82 (A)." },
+        { n: 25, type: "mc", text: "Hasil dari (16 + 12) ÷ 4 × 9 adalah ....", img: null, options: ["A. 54", "B. 63", "C. 72", "D. 45"], answer: "B", bahas: "Kerjakan kurung dahulu, lalu dari kiri: (16 + 12) ÷ 4 × 9 = 28 ÷ 4 × 9 = 7 × 9 = 63. Jadi, hasil dari (16 + 12) ÷ 4 × 9 adalah 63 (B)." },
+        { n: 26, type: "mc", text: "Ibu membeli 4 kantong apel. Setiap kantong berisi 6 buah apel. Di rumah, Ibu memberikan 5 buah apel kepada adik. Sisa apel Ibu sekarang adalah ....", img: null, options: ["A. 19 buah", "B. 20 buah", "C. 21 buah", "D. 29 buah"], answer: "A", bahas: "Kalimat matematika: 4 × 6 − 5 = 24 − 5 = 19 buah. Jadi, sisa apel Ibu sekarang adalah 19 buah (A)." },
+        { n: 27, type: "mc", text: "Beni memiliki 15 butir kelereng. Kemudian, Ayah membelikan 3 bungkus kelereng lagi, di mana setiap bungkus berisi 8 butir kelereng. Jumlah kelereng Beni seluruhnya adalah ....", img: null, options: ["A. 26 butir", "B. 39 butir", "C. 42 butir", "D. 36 butir"], answer: "B", bahas: "Kalimat matematika: 15 + (3 × 8) = 15 + 24 = 39 butir. Jadi, jumlah kelereng Beni seluruhnya adalah 39 butir (B)." },
+        { n: 28, type: "mc", text: "Di dalam keranjang ada 36 buah jeruk. Jeruk tersebut dibagikan sama rata kepada 6 anak. Jika salah satu anak sudah memiliki 4 buah jeruk sebelumnya, jumlah jeruk anak tersebut sekarang adalah ....", img: null, options: ["A. 8 buah", "B. 9 buah", "C. 10 buah", "D. 12 buah"], answer: "C", bahas: "Kalimat matematika: (36 ÷ 6) + 4 = 6 + 4 = 10 buah. Jadi, jumlah jeruk anak tersebut sekarang adalah 10 buah (C)." },
+        { n: 29, type: "mc", text: "Siti membuat 28 kue donat dan 17 kue bolu. Semua kue tersebut dimasukkan ke dalam 5 kotak dengan jumlah yang sama banyak. Banyak kue dalam setiap kotak adalah ....", img: null, options: ["A. 7 kue", "B. 8 kue", "C. 9 kue", "D. 10 kue"], answer: "C", bahas: "Jumlah seluruh kue dibagi banyak kotak: (28 + 17) ÷ 5 = 45 ÷ 5 = 9 kue. Jadi, banyak kue dalam setiap kotak adalah 9 kue (C)." },
+        { n: 30, type: "mc", text: "Pak Budi memanen 50 buah mangga. Sebanyak 14 buah mangga diberikan kepada tetangga, dan sisanya dimasukkan ke dalam 4 keranjang sama banyak. Isi setiap keranjang adalah ....", img: null, options: ["A. 8 buah", "B. 9 buah", "C. 10 buah", "D. 11 buah"], answer: "B", bahas: "Sisa mangga dibagi banyak keranjang: (50 − 14) ÷ 4 = 36 ÷ 4 = 9 buah. Jadi, isi setiap keranjang adalah 9 buah (B)." },
+        { n: 31, type: "mc", text: "Toko buku \"Cerdas\" memiliki persediaan 65 pensil. Hari ini terjual 28 pensil. Kemudian, pemilik toko menambah persediaan sebanyak 19 pensil lagi. Jumlah pensil di toko sekarang adalah ....", img: null, options: ["A. 56 pensil", "B. 46 pensil", "C. 66 pensil", "D. 54 pensil"], answer: "A", bahas: "Kalimat matematika: 65 − 28 + 19 = 37 + 19 = 56 pensil. Jadi, jumlah pensil di toko sekarang adalah 56 pensil (A)." },
+        { n: 32, type: "mc", text: "Ada 7 kotak kapur tulis. Setiap kotak berisi 9 batang kapur. Setelah digunakan untuk mengajar selama seminggu, kapur tersebut tersisa 25 batang. Banyak kapur yang telah digunakan adalah ....", img: null, options: ["A. 36 batang", "B. 38 batang", "C. 42 batang", "D. 48 batang"], answer: "B", bahas: "Total kapur awal dikurangi sisa kapur: (7 × 9) − 25 = 63 − 25 = 38 batang. Jadi, banyak kapur yang telah digunakan adalah 38 batang (B)." },
+        { n: 33, type: "mc", text: "Lani membeli 3 pak buku tulis. Setiap pak berisi 5 buku tulis. Ia juga membeli 4 buku gambar. Jumlah seluruh buku yang dibeli Lani adalah ....", img: null, options: ["A. 12 buku", "B. 15 buku", "C. 19 buku", "D. 27 buku"], answer: "C", bahas: "Kalimat matematika: (3 × 5) + 4 = 15 + 4 = 19 buku. Jadi, jumlah seluruh buku yang dibeli Lani adalah 19 buku (C)." },
+        { n: 34, type: "mc", text: "Di ruang kelas 3 terdapat 4 baris meja. Setiap baris terdiri dari 8 meja. Hari ini, 5 meja dipindahkan ke ruang perpustakaan. Banyak meja yang masih ada di kelas adalah ....", img: null, options: ["A. 27 meja", "B. 29 meja", "C. 32 meja", "D. 37 meja"], answer: "A", bahas: "Kalimat matematika: (4 × 8) − 5 = 32 − 5 = 27 meja. Jadi, banyak meja yang masih ada di kelas adalah 27 meja (A)." },
+        { n: 35, type: "mc", text: "Paman memetik 42 buah jambu biji dan 30 buah jambu air. Semua jambu itu akan dibagikan kepada 8 tetangganya sama rata. Setiap tetangga akan menerima jambu sebanyak ....", img: null, options: ["A. 7 buah", "B. 8 buah", "C. 9 buah", "D. 10 buah"], answer: "C", bahas: "Total jambu dibagi 8 tetangga: (42 + 30) ÷ 8 = 72 ÷ 8 = 9 buah. Jadi, setiap tetangga akan menerima jambu sebanyak 9 buah (C)." },
+        { n: 36, type: "mc", text: "Edo memiliki 45 lembar kartu bergambar. Ia memberikan 9 kartu kepada adiknya. Sisa kartu Edo dibagi menjadi 4 tumpukan yang sama banyak. Banyak kartu pada setiap tumpukan adalah ....", img: null, options: ["A. 8 lembar", "B. 9 lembar", "C. 10 lembar", "D. 12 lembar"], answer: "B", bahas: "Sisa kartu dibagi 4 tumpukan: (45 − 9) ÷ 4 = 36 ÷ 4 = 9 lembar. Jadi, banyak kartu pada setiap tumpukan adalah 9 lembar (B)." },
+        { n: 37, type: "mc", text: "Dalam sebuah bus terdapat 38 penumpang. Di halte pertama, turun 12 penumpang dan naik 9 penumpang baru. Banyak penumpang di dalam bus sekarang adalah ....", img: null, options: ["A. 33 orang", "B. 35 orang", "C. 37 orang", "D. 41 orang"], answer: "B", bahas: "Kalimat matematika: 38 − 12 + 9 = 26 + 9 = 35 orang. Jadi, banyak penumpang di dalam bus sekarang adalah 35 orang (B)." },
+        { n: 38, type: "mc", text: "Dayu membeli 6 bungkus permen. Setiap bungkus berisi 7 permen. Permen tersebut akan dibagikan kepada 6 temannya sama rata. Banyak permen yang diterima setiap teman adalah ....", img: null, options: ["A. 6 permen", "B. 7 permen", "C. 8 permen", "D. 9 permen"], answer: "B", bahas: "Total permen dibagi 6 teman: (6 × 7) ÷ 6 = 42 ÷ 6 = 7 permen. Jadi, banyak permen yang diterima setiap teman adalah 7 permen (B)." },
+        { n: 39, type: "mc", text: "Ayah memiliki 8 kandang ayam. Setiap kandang berisi 6 ekor ayam. Jika 10 ekor ayam dijual ke pasar, sisa ayam Ayah sekarang adalah ....", img: null, options: ["A. 36 ekor", "B. 38 ekor", "C. 42 ekor", "D. 48 ekor"], answer: "B", bahas: "Kalimat matematika: (8 × 6) − 10 = 48 − 10 = 38 ekor. Jadi, sisa ayam Ayah sekarang adalah 38 ekor (B)." },
+        { n: 40, type: "mc", text: "Ibu menyiapkan 24 potong kue bolu dan 32 potong kue lapis. Kedua jenis kue tersebut disusun ke dalam 7 piring sama banyak. Setiap piring berisi kue sebanyak ....", img: null, options: ["A. 6 potong", "B. 7 potong", "C. 8 potong", "D. 9 potong"], answer: "C", bahas: "Total kue dibagi 7 piring: (24 + 32) ÷ 7 = 56 ÷ 7 = 8 potong. Jadi, setiap piring berisi kue sebanyak 8 potong (C)." },
+        { n: 41, type: "mc", text: "Udin menabung uang sebesar Rp 5.000 setiap hari selama 6 hari. Pada hari ketujuh, Udin membeli buku cerita seharga Rp 12.000. Jika dihitung dalam ribuan (5 × 6 − 12), sisa uang tabungan Udin adalah ....", img: null, options: ["A. Rp 15.000", "B. Rp 18.000", "C. Rp 20.000", "D. Rp 22.000"], answer: "B", bahas: "Dalam ribuan: (5 × 6) − 12 = 30 − 12 = 18, jadi sisa tabungan adalah Rp 18.000. Jadi, sisa uang tabungan Udin adalah Rp 18.000 (B)." },
+        { n: 42, type: "mc", text: "Di perpustakaan ada 5 rak buku. Setiap rak berisi 9 buku cerita. Hari ini, 12 buku dipinjam oleh siswa dan 7 buku baru saja dikembalikan. Banyak buku cerita di rak sekarang adalah ....", img: null, options: ["A. 38 buku", "B. 40 buku", "C. 42 buku", "D. 44 buku"], answer: "B", bahas: "Kalimat matematika: (5 × 9) − 12 + 7 = 45 − 12 + 7 = 33 + 7 = 40 buku. Jadi, banyak buku cerita di rak sekarang adalah 40 buku (B)." },
+        { n: 43, type: "mc", text: "Pak Rahmat memanen 54 buah semangka. Semangka tersebut dimasukkan ke dalam 9 keranjang sama banyak. Jika 3 keranjang telah terjual, banyak buah semangka yang terjual adalah ....", img: null, options: ["A. 15 buah", "B. 18 buah", "C. 21 buah", "D. 24 buah"], answer: "B", bahas: "Isi per keranjang dikali 3 keranjang: (54 ÷ 9) × 3 = 6 × 3 = 18 buah. Jadi, banyak buah semangka yang terjual adalah 18 buah (B)." },
+        { n: 44, type: "mc", text: "Meli memiliki 4 pita merah dan 5 pita biru. Panjang setiap pita adalah 8 cm. Panjang seluruh pita milik Meli jika digabungkan adalah ....", img: null, options: ["A. 64 cm", "B. 72 cm", "C. 80 cm", "D. 44 cm"], answer: "B", bahas: "Jumlah pita dikali panjang tiap pita: (4 + 5) × 8 = 9 × 8 = 72 cm. Jadi, panjang seluruh pita milik Meli adalah 72 cm (B)." },
+        { n: 45, type: "mc", text: "Dalam lomba kebersihan, kelas 3A mendapat nilai awal 80. Karena ada 3 siswa yang membuang sampah sembarangan, nilai dikurangi 4 poin untuk setiap pelanggaran. Nilai akhir kelas 3A adalah ....", img: null, options: ["A. 64", "B. 68", "C. 72", "D. 76"], answer: "B", bahas: "Nilai awal dikurangi total pengurangan: 80 − (3 × 4) = 80 − 12 = 68. Jadi, nilai akhir kelas 3A adalah 68 (B)." },
+        { n: 46, type: "mc", text: "Kakak membeli 48 butir telur. Dalam perjalanan pulang, 6 butir telur pecah. Sisa telur yang utuh disimpan ke dalam 6 wadah sama banyak. Setiap wadah berisi ....", img: null, options: ["A. 6 butir", "B. 7 butir", "C. 8 butir", "D. 9 butir"], answer: "B", bahas: "Sisa telur utuh dibagi 6 wadah: (48 − 6) ÷ 6 = 42 ÷ 6 = 7 butir. Jadi, setiap wadah berisi 7 butir telur (B)." },
+        { n: 47, type: "mc", text: "Di taman bermain ada 18 anak laki-laki dan 22 anak perempuan. Mereka membentuk 5 kelompok bermain dengan anggota sama banyak. Banyak anak dalam setiap kelompok adalah ....", img: null, options: ["A. 6 anak", "B. 7 anak", "C. 8 anak", "D. 9 anak"], answer: "C", bahas: "Total anak dibagi 5 kelompok: (18 + 22) ÷ 5 = 40 ÷ 5 = 8 anak. Jadi, banyak anak dalam setiap kelompok adalah 8 anak (C)." },
+        { n: 48, type: "mc", text: "Bu Guru membawa 35 lembar kertas lipat. Kertas tersebut dibagikan kepada 7 kelompok sama rata. Jika setiap kelompok sudah memiliki 3 lembar kertas sebelumnya, jumlah kertas setiap kelompok sekarang adalah ....", img: null, options: ["A. 7 lembar", "B. 8 lembar", "C. 9 lembar", "D. 10 lembar"], answer: "B", bahas: "Kertas tambahan per kelompok ditambah kertas awal: (35 ÷ 7) + 3 = 5 + 3 = 8 lembar. Jadi, jumlah kertas setiap kelompok sekarang adalah 8 lembar (B)." },
+        { n: 49, type: "mc", text: "Pak Tono memiliki 6 pohon mangga. Setiap pohon berbuah 9 mangga. Setelah dipanen, 16 mangga masih mentah sehingga tidak dijual. Banyak mangga yang siap dijual adalah ....", img: null, options: ["A. 36 buah", "B. 38 buah", "C. 40 buah", "D. 42 buah"], answer: "B", bahas: "Total panen dikurangi mangga mentah: (6 × 9) − 16 = 54 − 16 = 38 buah. Jadi, banyak mangga yang siap dijual adalah 38 buah (B)." },
+        { n: 50, type: "mc", text: "Rani memiliki 27 manik-manik merah dan 18 manik-manik kuning. Semua manik-manik itu dirangkai menjadi 5 gelang dengan jumlah manik-manik yang sama. Banyak manik-manik pada setiap gelang adalah ....", img: null, options: ["A. 7 butir", "B. 8 butir", "C. 9 butir", "D. 10 butir"], answer: "C", bahas: "Total manik-manik dibagi 5 gelang: (27 + 18) ÷ 5 = 45 ÷ 5 = 9 butir. Jadi, banyak manik-manik pada setiap gelang adalah 9 butir (C)." },
+      ]
+    }
+  ]
+};
+
+/* ================= state & util ================= */
+const SEC = SOAL.sections;
+const APP = { name:'', perQ:[], cur:null, data:[] };
+const $ = s => document.querySelector(s);
+const fmtT = s => {
+  s = Math.max(0, Math.round(s));
+  const j = Math.floor(s/3600), m = Math.floor((s%3600)/60), d = s%60;
+  return (j ? j + ':' + String(m).padStart(2,'0') : String(m)) + ':' + String(d).padStart(2,'0');
+};
+const norm = v => String(v).trim().toLowerCase().replace(/\s+/g,'').replace(/,/g,'.');
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  $('#page-' + id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ================= cover ================= */
+(function initCover(){
+  document.title = SOAL.meta.title;
+  $('#cover-title').textContent = SOAL.meta.title;
+  $('#cover-sub').textContent = SOAL.meta.subtitle;
+  const tot = SEC.reduce((a,s)=>a+s.questions.length,0);
+  $('#cover-info').textContent = `📚 ${SEC.length} bagian • ${tot} soal • timer per soal diatur oleh tutor`;
+  $('#btn-mulai').addEventListener('click', () => {
+    const v = $('#nama').value.trim();
+    if(!v){ toast('Tulis dulu namamu ya 😊'); $('#nama').focus(); return; }
+    APP.name = v;
+    buildSettings();
+    showPage('settings');
+  });
+  $('#nama').addEventListener('keydown', e => { if(e.key==='Enter') $('#btn-mulai').click(); });
+})();
+
+/* ================= settings ================= */
+function buildSettings(){
+  const preset = $('#preset-row');
+  preset.innerHTML = '';
+  [30,60,120,180,300,600].forEach(sec => {
+    const b = document.createElement('button');
+    b.className = 'btn small';
+    b.textContent = fmtT(sec) + ' / soal';
+    b.addEventListener('click', () => {
+      SEC.forEach((s,i) => $('#perq-'+i).value = sec);
+      toast('Semua bagian diatur ' + fmtT(sec) + ' per soal');
+    });
+    preset.appendChild(b);
+  });
+
+  const wrap = $('#set-rows'); wrap.innerHTML = '';
+  SEC.forEach((s,i) => {
+    const row = document.createElement('div');
+    row.className = 'set-row';
+    const tot = s.questions.length;
+    row.innerHTML = `<div class="nm">${s.icon} ${s.name}<small>${tot} soal</small></div>`;
+    const inp = document.createElement('input');
+    inp.type = 'number'; inp.id = 'perq-'+i; inp.min = 10; inp.max = 3600; inp.step = 5;
+    inp.value = APP.perQ[i] || 120;
+    row.appendChild(inp);
+    wrap.appendChild(row);
+  });
+}
+$('#btn-set-kembali').addEventListener('click', () => showPage('cover'));
+$('#btn-simpan').addEventListener('click', () => {
+  const adaProgres = APP.data.some(d => d);
+  if(adaProgres && !confirm('Mengubah pengaturan waktu akan MENGHAPUS semua progres jawaban. Lanjutkan?')) return;
+  APP.perQ = SEC.map((s,i) => {
+    let v = parseInt($('#perq-'+i).value, 10);
+    if(isNaN(v) || v < 10) v = 10;
+    if(v > 3600) v = 3600;
+    return v;
+  });
+  APP.data = SEC.map(()=>null);
+  buildMenu();
+  showPage('menu');
+});
+
+/* ================= menu ================= */
+function statusOf(si){
+  const d = APP.data[si];
+  if(!d) return {cls:'blink', txt:'Belum dikerjakan'};
+  const t = SEC[si].questions.length;
+  const done = d.filter(a=>a.checked||a.timeout).length;
+  if(done === 0) return {cls:'blink', txt:'Belum dikerjakan'};
+  if(done >= t) return {cls:'selesai', txt:'Selesai ✓'};
+  return {cls:'progres', txt:`Progres ${done}/${t}`};
+}
+function buildMenu(){
+  $('#halo').textContent = `Halo, ${APP.name}! 👋`;
+  const grid = $('#menu-grid'); grid.innerHTML = '';
+  SEC.forEach((s,i) => {
+    const st = statusOf(i);
+    const card = document.createElement('button');
+    card.className = 'sec-card';
+    card.innerHTML = `
+      <div class="top"><span class="ico">${s.icon}</span><span class="nm">${s.name}</span></div>
+      <div class="meta"><span>📋 ${s.questions.length} soal</span><span>⏱ ${fmtT(APP.perQ[i]||120)}/soal</span></div>
+      <span class="chip ${st.cls}">${st.txt}</span>`;
+    card.addEventListener('click', () => startSection(i));
+    grid.appendChild(card);
+  });
+}
+$('#btn-ubah-waktu').addEventListener('click', () => { buildSettings(); showPage('settings'); });
+function keHasil(){
+  if(!APP.data.some(d=>d)){ toast('Belum ada soal yang dikerjakan'); return; }
+  buildResults(); showPage('results');
+}
+$('#btn-akhiri').addEventListener('click', keHasil);
+$('#btn-akhiri2').addEventListener('click', () => {
+  if(confirm('Akhiri latihan sekarang dan lihat hasil?')) keHasil();
+});
+$('#btn-menu').addEventListener('click', () => { buildMenu(); showPage('menu'); });
+
+/* ================= practice ================= */
+function startSection(si){
+  if(!APP.data[si]){
+    APP.data[si] = SEC[si].questions.map(() => ({
+      choice:null, val:'', checked:false, correct:null, spent:0, remaining:APP.perQ[si], timeout:false
+    }));
+  }
+  const d = APP.data[si];
+  let qi = d.findIndex(a => !a.checked && !a.timeout);
+  if(qi < 0) qi = 0;
+  APP.cur = {si, qi};
+  renderQ();
+  showPage('practice');
+}
+function curQ(){ return SEC[APP.cur.si].questions[APP.cur.qi]; }
+function curA(){ return APP.data[APP.cur.si][APP.cur.qi]; }
+
+function renderQ(){
+  const si = APP.cur.si, qi = APP.cur.qi;
+  const s = SEC[si], q = curQ(), a = curA();
+  $('#pr-title').textContent = s.icon + ' ' + s.name;
+  $('#pr-progress').textContent = `Soal ${qi+1} dari ${s.questions.length}`;
+  $('#q-no').textContent = 'Soal ' + q.n;
+  $('#q-type').textContent = q.type === 'mc' ? '📝 Pilihan Ganda' : '✏️ Isian Singkat';
+
+  const st = $('#q-status');
+  st.style.display = 'none';
+  if(a.checked){ st.style.display=''; st.className='badge-status '+(a.correct?'benar':'salah'); st.textContent = a.correct?'✔ Benar':'✘ Belum tepat'; }
+  else if(a.timeout){ st.style.display=''; st.className='badge-status timeout'; st.textContent='⏰ Waktu habis'; }
+
+  $('#q-text').textContent = q.text;
+  const imgBox = $('#q-img');
+  if(q.img){ imgBox.style.display=''; imgBox.innerHTML = q.img; } else { imgBox.style.display='none'; imgBox.innerHTML=''; }
+
+  const kunciTeks = q.type === 'mc'
+    ? q.options.find(o => o.trim().startsWith(q.answer + '.')).trim()
+    : String(q.answer);
+
+  // opsi / isian
+  const opts = $('#q-opts'); opts.innerHTML = '';
+  const iwrap = $('#isian-wrap');
+  if(q.type === 'mc'){
+    iwrap.style.display = 'none';
+    q.options.forEach(o => {
+      const huruf = o.trim().charAt(0);
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = o.trim();
+      if(a.checked || a.timeout){
+        b.disabled = true;
+        if(huruf === q.answer) b.classList.add('benar');
+        else if(huruf === a.choice) b.classList.add('salah');
+        else b.classList.add('dim');
+      } else {
+        if(a.choice === huruf) b.classList.add('selected');
+        b.addEventListener('click', () => {
+          a.choice = huruf;
+          opts.querySelectorAll('.opt').forEach(x => x.classList.remove('selected'));
+          b.classList.add('selected');
+        });
+      }
+      opts.appendChild(b);
+    });
+  } else {
+    iwrap.style.display = '';
+    const inp = $('#q-input');
+    inp.disabled = a.checked || a.timeout;
+    inp.value = a.val;
+    if(a.checked){
+      inp.style.borderColor = a.correct ? 'var(--hijau)' : 'var(--merah)';
+    } else { inp.style.borderColor = 'var(--biru)'; }
+    inp.oninput = () => { a.val = inp.value; };
+    inp.onkeydown = e => { if(e.key==='Enter') $('#btn-cek').click(); };
+  }
+
+  // feedback
+  const fb = $('#feedback');
+  if(a.checked || a.timeout){
+    fb.className = 'show ' + (a.timeout ? 'timeout' : (a.correct ? 'benar' : 'salah'));
+    $('#verdict').textContent = a.timeout
+      ? '⏰ Waktu habis!'
+      : (a.correct ? '🎉 Benar! Hebat!' : '😔 Belum tepat. Semangat!');
+    $('#kunci').innerHTML = '🔑 Jawaban benar: <b>' + kunciTeks + '</b>';
+    $('#bahas').innerHTML = '<b>💡 Pembahasan:</b>\n' + q.bahas;
+  } else {
+    fb.className = ''; 
+  }
+
+  // tombol
+  $('#btn-prev').disabled = qi === 0;
+  const cek = $('#btn-cek');
+  if(a.checked){ cek.disabled = true; cek.textContent = '✓ Sudah diperiksa'; }
+  else if(a.timeout){ cek.disabled = true; cek.textContent = '⏰ Waktu habis'; }
+  else { cek.disabled = false; cek.textContent = '✔ Cek Jawaban'; }
+  $('#btn-next').textContent = qi === s.questions.length - 1 ? 'Selesai ✓' : 'Berikutnya ▶';
+
+  updateTimer();
+}
+function updateTimer(){
+  const a = curA();
+  const t = $('#timer');
+  t.textContent = fmtT(a.checked || a.timeout ? a.spent : a.remaining);
+  const berjalan = !a.checked && !a.timeout;
+  t.classList.toggle('low', berjalan && a.remaining <= 10);
+}
+$('#btn-prev').addEventListener('click', () => {
+  if(APP.cur.qi > 0){ APP.cur.qi--; renderQ(); }
+});
+$('#btn-next').addEventListener('click', () => {
+  const si = APP.cur.si, n = SEC[si].questions.length;
+  if(APP.cur.qi < n - 1){ APP.cur.qi++; renderQ(); }
+  else {
+    const st = statusOf(si);
+    toast(`${st.txt === 'Selesai ✓' ? 'Bagian ' + SEC[si].name + ' selesai! 🎉' : 'Masih ada soal yang belum diperiksa'} `);
+    buildMenu(); showPage('menu');
+  }
+});
+$('#btn-cek').addEventListener('click', () => {
+  const a = curA(), q = curQ();
+  if(a.checked || a.timeout) return;
+  if(q.type === 'mc'){
+    if(!a.choice){ toast('Pilih salah satu jawaban dulu 😊'); return; }
+  } else {
+    if(!a.val.trim()){ toast('Tulis jawabanmu dulu 😊'); $('#q-input').focus(); return; }
+  }
+  const ok = q.type === 'mc'
+    ? a.choice === q.answer
+    : norm(a.val) === norm(q.answer);
+  a.checked = true; a.correct = ok;
+  a.spent = APP.perQ[APP.cur.si] - a.remaining;
+  renderQ();
+  if(ok) toast('🎉 Jawaban benar!');
+});
+
+/* timer per soal — hanya berjalan saat soal sedang ditampilkan & belum diperiksa */
+setInterval(() => {
+  if(APP.cur && $('#page-practice').classList.contains('active')){
+    const a = curA();
+    if(!a.checked && !a.timeout){
+      a.remaining--;
+      if(a.remaining <= 0){
+        a.remaining = 0; a.timeout = true; a.spent = APP.perQ[APP.cur.si];
+        renderQ();
+      } else updateTimer();
+    }
+  }
+}, 1000);
+
+/* ================= hasil ================= */
+function buildResults(){
+  $('#res-name').textContent = 'Siswa: ' + APP.name + ' • ' + SOAL.meta.title;
+  const body = $('#res-body'); body.innerHTML = '';
+  let gB=0, gS=0, gT=0, gTot=0, gSoal=0;
+  SEC.forEach((s,si) => {
+    const d = APP.data[si];
+    const n = s.questions.length;
+    let benar=0, salah=0, tidak=n, waktu=0, attempted=0;
+    if(d){
+      tidak = 0;
+      d.forEach(a => {
+        if(a.checked){ a.correct ? benar++ : salah++; attempted++; waktu += a.spent; }
+        else if(a.timeout){ attempted++; waktu += a.spent; }
+        else tidak++;
+      });
+    }
+    const avg = attempted ? waktu/attempted : 0;
+    const skor = d ? Math.round(benar/n*100) + '%' : '—';
+    const tr = document.createElement('tr');
+    if(!d){
+      tr.innerHTML = `<td>${s.icon} ${s.name}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>`;
+    } else {
+      tr.innerHTML = `<td>${s.icon} ${s.name}</td>
+        <td><span class="pill-b">${benar}</span></td>
+        <td><span class="pill-s">${salah}</span></td>
+        <td><span class="pill-t">${tidak}</span></td>
+        <td>${fmtT(waktu)}</td>
+        <td>${attempted ? fmtT(avg) : '—'}</td>
+        <td><b>${skor}</b></td>`;
+      gB+=benar; gS+=salah; gT+=tidak; gTot+=waktu; gSoal+=n;
+    }
+    body.appendChild(tr);
+  });
+  const tr = document.createElement('tr');
+  tr.className = 'total';
+  const attemptedAll = gB + gS;
+  tr.innerHTML = `<td>TOTAL KESELURUHAN</td>
+    <td><span class="pill-b">${gB}</span></td>
+    <td><span class="pill-s">${gS}</span></td>
+    <td><span class="pill-t">${gT}</span></td>
+    <td>${fmtT(gTot)}</td>
+    <td>${attemptedAll ? fmtT(gTot/attemptedAll) : '—'}</td>
+    <td><b>${gSoal ? Math.round(gB/gSoal*100)+'%' : '—'}</b></td>`;
+  body.appendChild(tr);
+}
+$('#btn-home').addEventListener('click', () => { buildMenu(); showPage('menu'); });
+$('#btn-ulang').addEventListener('click', () => {
+  if(confirm('Hapus semua hasil dan mulai latihan baru dari awal?')){
+    APP.data = SEC.map(()=>null);
+    buildMenu(); showPage('menu');
+    toast('Latihan baru siap dimulai 💪');
+  }
+});
+</script>
+</body>
+</html>
